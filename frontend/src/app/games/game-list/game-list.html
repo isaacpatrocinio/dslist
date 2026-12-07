@@ -1,0 +1,8 @@
+<ul>
+  @for (game of games(); track game.id) {
+    <li>
+      <a [routerLink]="['/games', game.id]">{{ game.title }}</a>
+      {{ game.gameYear }}
+    </li>
+  }
+</ul>

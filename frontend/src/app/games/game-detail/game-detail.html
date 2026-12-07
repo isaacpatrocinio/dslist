@@ -1,0 +1,6 @@
+@if (game(); as game) {
+  <img [src]="game.imgUrl" [alt]="game.title" width="200"/>
+  <h2>{{game.title}}</h2>
+  <p>{{game.genre}} · {{game.platforms}} · Nota: {{game.score.toFixed(1)}}</p>
+  <p>{{game.longDescription}}</p>
+}
