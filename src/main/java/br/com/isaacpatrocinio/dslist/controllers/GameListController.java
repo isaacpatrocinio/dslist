@@ -1,26 +1,20 @@
 package br.com.isaacpatrocinio.dslist.controllers;
 
-import java.util.List;
-
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import br.com.isaacpatrocinio.dslist.dto.GameListDTO;
 import br.com.isaacpatrocinio.dslist.dto.GameMinDTO;
 import br.com.isaacpatrocinio.dslist.dto.ReplacementDTO;
 import br.com.isaacpatrocinio.dslist.services.GameListService;
 import br.com.isaacpatrocinio.dslist.services.GameService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping(value = "/lists")
 public class GameListController {
 
-	private GameListService gameListService;
-	private GameService gameService;
+	private final GameListService gameListService;
+	private final GameService gameService;
 
 	public GameListController(GameListService gameListService, GameService gameService) {
 		this.gameListService = gameListService;

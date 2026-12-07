@@ -4,5 +4,6 @@ public record GameMinDTO(
 	Long id,
 	String title,
 	Integer gameYear,
-	String shortDescription
+	String shortDescription,
+	String imgUrl
 ) {}

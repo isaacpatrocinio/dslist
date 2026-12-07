@@ -1,21 +1,19 @@
 package br.com.isaacpatrocinio.dslist.services;
 
-import java.util.List;
-
+import br.com.isaacpatrocinio.dslist.dto.DtoMapper;
+import br.com.isaacpatrocinio.dslist.dto.GameListDTO;
+import br.com.isaacpatrocinio.dslist.repositories.GameListRepository;
+import br.com.isaacpatrocinio.dslist.repositories.GameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.isaacpatrocinio.dslist.dto.DTOMapper;
-import br.com.isaacpatrocinio.dslist.dto.GameListDTO;
-import br.com.isaacpatrocinio.dslist.projections.GameMinProjection;
-import br.com.isaacpatrocinio.dslist.repositories.GameListRepository;
-import br.com.isaacpatrocinio.dslist.repositories.GameRepository;
+import java.util.List;
 
 @Service
 public class GameListService {
 
-	private GameListRepository gameListRepository;
-	private GameRepository gameRepository;
+	private final GameListRepository gameListRepository;
+	private final GameRepository gameRepository;
 
 	public GameListService(GameListRepository gameListRepository, GameRepository gameRepository) {
 		this.gameListRepository = gameListRepository;
@@ -25,8 +23,10 @@ public class GameListService {
 	@Transactional(readOnly = true)
 	public List<GameListDTO> findAll() {
 		var list = gameListRepository.findAll();
-		var dtoList = list.stream().map(x -> DTOMapper.gameListEntityToDTO(x)).toList();
-		return dtoList;
+		return list
+				.stream()
+				.map(DtoMapper::gameListEntityToDTO)
+				.toList();
 	}
 	
 	@Transactional
@@ -36,8 +36,8 @@ public class GameListService {
 		var targetGame = list.remove(sourceIndex);
 		list.add(destinationIndex, targetGame);
 		
-		var min = (sourceIndex < destinationIndex) ? sourceIndex : destinationIndex; 
-		var max = (sourceIndex > destinationIndex) ? sourceIndex : destinationIndex;
+		var min = Math.min(sourceIndex, destinationIndex);
+		var max = Math.max(sourceIndex, destinationIndex);
 		
 		for(int i = min; i <= max; i++) {
 			gameListRepository.moveGameOnList(listId, list.get(i).getId(), i);

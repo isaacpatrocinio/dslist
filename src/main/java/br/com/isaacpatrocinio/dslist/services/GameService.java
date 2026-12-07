@@ -1,20 +1,18 @@
 package br.com.isaacpatrocinio.dslist.services;
 
-import java.util.List;
-
+import br.com.isaacpatrocinio.dslist.dto.DtoMapper;
+import br.com.isaacpatrocinio.dslist.dto.GameDTO;
+import br.com.isaacpatrocinio.dslist.dto.GameMinDTO;
+import br.com.isaacpatrocinio.dslist.repositories.GameRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.isaacpatrocinio.dslist.dto.DTOMapper;
-import br.com.isaacpatrocinio.dslist.dto.GameDTO;
-import br.com.isaacpatrocinio.dslist.dto.GameMinDTO;
-import br.com.isaacpatrocinio.dslist.projections.GameMinProjection;
-import br.com.isaacpatrocinio.dslist.repositories.GameRepository;
+import java.util.List;
 
 @Service
 public class GameService {
 
-	private GameRepository gameRepository;
+	private final GameRepository gameRepository;
 
 	public GameService(GameRepository gameRepository) {
 		this.gameRepository = gameRepository;
@@ -23,21 +21,26 @@ public class GameService {
 	@Transactional(readOnly = true)
 	public List<GameMinDTO> findAll() {
 		var list = gameRepository.findAll();
-		var minDtoList = list.stream().map(x -> DTOMapper.gameEntityToMinDTO(x)).toList();
-		return minDtoList;
+		return list
+				.stream()
+				.map(DtoMapper::gameEntityToMinDTO)
+				.toList();
 	}
 
 	@Transactional(readOnly = true)
 	public GameDTO findById(Long id) {
-		var optionalObj = gameRepository.findById(id);
-		var dtoObj = optionalObj.stream().map(x -> DTOMapper.gameEntityToDTO(x));
-		return dtoObj.findFirst().orElse(null);
+		var optionalEntity = gameRepository.findById(id);
+		var optionalDto = optionalEntity.stream().map(DtoMapper::gameEntityToDTO);
+		return optionalDto
+				.findFirst()
+				.orElse(null);
 	}
 
 	public List<GameMinDTO> findAllGamesByListId(Long listId) {
-		var projList = gameRepository.findAllByListId(listId);
-		var minDtoList = projList.stream()
-				.map(x -> DTOMapper.gameMinProjectionToMinDTO(x)).toList();
-		return minDtoList;
+		var gameProjectionList = gameRepository.findAllByListId(listId);
+		return gameProjectionList
+				.stream()
+				.map(DtoMapper::gameMinProjectionToMinDTO)
+				.toList();
 	}
 }

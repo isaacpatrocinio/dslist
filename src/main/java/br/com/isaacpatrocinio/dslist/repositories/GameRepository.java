@@ -1,12 +1,11 @@
 package br.com.isaacpatrocinio.dslist.repositories;
 
-import java.util.List;
-
+import br.com.isaacpatrocinio.dslist.entities.Game;
+import br.com.isaacpatrocinio.dslist.projections.GameMinProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import br.com.isaacpatrocinio.dslist.entities.Game;
-import br.com.isaacpatrocinio.dslist.projections.GameMinProjection;
+import java.util.List;
 
 public interface GameRepository extends JpaRepository<Game, Long> {
 
